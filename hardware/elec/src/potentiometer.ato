@@ -1,0 +1,23 @@
+"""
+Generic potentiometer component.
+
+3-terminal: p1 (high), wiper (output), p3 (low).
+"""
+
+import ElectricSignal
+
+component _Potentiometer_10k:
+    """Generic 10k panel-mount potentiometer (B10K)"""
+    signal p1 ~ pin 1
+    signal wiper ~ pin 2
+    signal p3 ~ pin 3
+    designator_prefix = "RV"
+    footprint = "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+
+module Potentiometer:
+    """10k linear potentiometer with accessible pins"""
+    pot = new _Potentiometer_10k
+
+    signal p1 ~ pot.p1
+    signal wiper ~ pot.wiper
+    signal p3 ~ pot.p3

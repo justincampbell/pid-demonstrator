@@ -1,0 +1,14 @@
+requires-atopile: ^0.14.0
+
+paths:
+  src: ./elec/src
+  layout: ./elec/layout
+
+builds:
+  default:
+    entry: elec/src/pid-demonstrator.ato:PIDDemonstrator
+
+dependencies:
+- type: registry
+  identifier: atopile/espressif-esp32-c3
+  release: 0.3.0

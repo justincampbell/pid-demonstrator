@@ -1,0 +1,67 @@
+"""
+PID Demonstrator carrier board for Seeed Studio XIAO ESP32C3.
+
+Wiring:
+  GPIO2 (A0/D0) — Kp potentiometer
+  GPIO3 (A1/D1) — Ki potentiometer
+  GPIO4 (A2/D2) — Kd potentiometer
+  GPIO5 (A3/D3) — Setpoint potentiometer
+  GPIO6 (D4)    — Servo PWM output
+  3.3V          — All pot high sides
+  GND           — All pot low sides + servo GND
+  5V (USB)      — Servo power
+"""
+
+import ElectricPower
+
+from "potentiometer.ato" import Potentiometer
+from "connectors.ato" import Header7Pin
+from "connectors.ato" import Header3Pin
+
+module PIDDemonstrator:
+    # Power rails
+    power_3v3 = new ElectricPower
+    power_5v = new ElectricPower
+
+    # XIAO ESP32C3 socketed via two 7-pin headers
+    header_left = new Header7Pin   # D0-D6 side
+    header_right = new Header7Pin  # D7-D10, 3V3, GND, 5V side
+
+    # Potentiometers (10k linear, panel-mount)
+    pot_kp = new Potentiometer
+    pot_ki = new Potentiometer
+    pot_kd = new Potentiometer
+    pot_sp = new Potentiometer
+
+    # Servo connector (GND, 5V, signal)
+    servo = new Header3Pin
+
+    # Power connections — pots to 3.3V
+    pot_kp.p1 ~ power_3v3.hv
+    pot_kp.p3 ~ power_3v3.lv
+    pot_ki.p1 ~ power_3v3.hv
+    pot_ki.p3 ~ power_3v3.lv
+    pot_kd.p1 ~ power_3v3.hv
+    pot_kd.p3 ~ power_3v3.lv
+    pot_sp.p1 ~ power_3v3.hv
+    pot_sp.p3 ~ power_3v3.lv
+
+    # Pot wipers to XIAO ADC pins
+    # XIAO left header: pin1=D0/GPIO2, pin2=D1/GPIO3, pin3=D2/GPIO4, pin4=D3/GPIO5
+    #                    pin5=D4/GPIO6, pin6=D5/GPIO7, pin7=D6/GPIO21
+    pot_kp.wiper ~ header_left.pin1  # D0/GPIO2 — Kp
+    pot_ki.wiper ~ header_left.pin2  # D1/GPIO3 — Ki
+    pot_kd.wiper ~ header_left.pin3  # D2/GPIO4 — Kd
+    pot_sp.wiper ~ header_left.pin4  # D3/GPIO5 — Setpoint
+
+    # Servo signal to D4/GPIO6
+    servo.pin1 ~ power_5v.lv         # GND (brown wire)
+    servo.pin2 ~ power_5v.hv         # 5V (red wire)
+    servo.pin3 ~ header_left.pin5    # Signal (orange wire) — D4/GPIO6
+
+    # Power from XIAO right header
+    # Right header: pin1=D10, pin2=D9, pin3=D8, pin4=D7, pin5=3V3, pin6=GND, pin7=5V
+    header_right.pin5 ~ power_3v3.hv  # 3.3V
+    header_right.pin6 ~ power_3v3.lv  # GND
+    header_right.pin7 ~ power_5v.hv   # 5V (USB VBUS)
+    power_5v.lv ~ power_3v3.lv        # shared ground

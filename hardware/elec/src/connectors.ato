@@ -1,0 +1,41 @@
+"""
+Generic pin header connectors for through-hole headers.
+"""
+
+component _Header3Pin:
+    """3-pin 2.54mm header"""
+    signal pin1 ~ pin 1
+    signal pin2 ~ pin 2
+    signal pin3 ~ pin 3
+    designator_prefix = "J"
+    footprint = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+
+component _Header7Pin:
+    """7-pin 2.54mm header"""
+    signal pin1 ~ pin 1
+    signal pin2 ~ pin 2
+    signal pin3 ~ pin 3
+    signal pin4 ~ pin 4
+    signal pin5 ~ pin 5
+    signal pin6 ~ pin 6
+    signal pin7 ~ pin 7
+    designator_prefix = "J"
+    footprint = "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical"
+
+module Header3Pin:
+    """3-pin header with accessible pins"""
+    header = new _Header3Pin
+    signal pin1 ~ header.pin1
+    signal pin2 ~ header.pin2
+    signal pin3 ~ header.pin3
+
+module Header7Pin:
+    """7-pin header with accessible pins"""
+    header = new _Header7Pin
+    signal pin1 ~ header.pin1
+    signal pin2 ~ header.pin2
+    signal pin3 ~ header.pin3
+    signal pin4 ~ header.pin4
+    signal pin5 ~ header.pin5
+    signal pin6 ~ header.pin6
+    signal pin7 ~ header.pin7
